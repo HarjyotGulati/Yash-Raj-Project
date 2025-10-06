@@ -1,6 +1,6 @@
 import Note from "../model/Note.js"
 
-export const getAllNotes = async(req,res)=>{
+export const getAllNotes = async(_,res)=>{
     try{
         const notes = await Note.find().sort({createdAt:-1}) //reverse order
         res.status(200).json(notes);
@@ -61,9 +61,7 @@ export const updateNote = async(req,res)=>{
                 message:"Note not found."
             })
         }
-        return res.status(200).json({
-            message:"Note updated successfully",updatedNote
-        })
+        return res.status(200).json(updateNote)
     }catch(err){
         console.log(err);
         res.status(500).json({
