@@ -4,20 +4,23 @@ import dotenv from 'dotenv';
 import notesRoutes from './routes/note.routes.js';
 import userRoutes from './routes/user.routes.js'
 import cors from 'cors';
-import ratelimiter from './middleware/rateLimiter.js';
+import cookieParser from 'cookie-parser';
 
 dotenv.config();
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+    origin: "http://localhost:5173", // or 3000 if using CRA
+    credentials: true,
+    methods: "GET,POST,PUT,DELETE",
+    allowedHeaders: ["Content-Type", "Authorization"], // Add other headers you want to allow here.
+}));
 app.use(express.json())// middleware.
-app.use(ratelimiter);
+app.use(cookieParser());
 app.use('/api/notes',notesRoutes);
 app.use('/api/user',userRoutes);
 
-console.log("Redis URL:", process.env.UPSTASH_REDIS_REST_URL)
-console.log("Resis Token:",process.env.UPSTASH_REDIS_REST_TOKEN);
 
 
 const PORT = process.env.PORT||5002;

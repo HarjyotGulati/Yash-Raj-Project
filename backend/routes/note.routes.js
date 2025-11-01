@@ -1,13 +1,14 @@
 import express from 'express';
 import {getNoteById,getAllNotes,createNote,updateNote,deleteNote} from '../controller/notes.controller.js'
+import { authenticate } from '../middleware/authorize.js';
 
 const router = express.Router();
 
-router.get("/",getAllNotes)
+router.get("/",authenticate,getAllNotes)
 router.get("/:id",getNoteById)
-router.post("/",createNote)
-router.put("/:id",updateNote)
-router.delete("/:id",deleteNote)
+router.post("/",authenticate,createNote)
+router.put("/:id",authenticate,updateNote)
+router.delete("/:id",authenticate,deleteNote)
 
 
 export default router;

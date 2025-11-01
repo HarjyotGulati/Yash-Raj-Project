@@ -1,8 +1,8 @@
 import Note from "../model/Note.js"
 
-export const getAllNotes = async(_,res)=>{
+export const getAllNotes = async(req,res)=>{
     try{
-        const notes = await Note.find().sort({createdAt:-1}) //reverse order
+        const notes = await Note.find({user:req.user._id}).sort({createdAt:-1}) //reverse order
         res.status(200).json(notes);
     }catch(err){
         console.log(err);
@@ -39,7 +39,11 @@ export const createNote = async(req,res)=>{
                 message:"All inputs are required."
             })
         }
-        const newNote  = new Note({title,content});
+        const newNote  = new Note(
+            {title,
+            content,
+            user:req.user._id,
+        });
         await newNote.save();
         res.status(201).json({
             newNote
